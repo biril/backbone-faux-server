@@ -102,7 +102,8 @@
         ok(fauxServer.getRoute("testRoute4") && fauxServer.getRoute("testRoute5"), "_addRoutes_ ([]) adds routes");
 
         fauxServer.addRoute("testRoute1", "override", "*", h);
-        strictEqual(fauxServer.getRoute("testRoute1").urlExp.toString(), "/^override$/", "Adding route of same name overrides previous");
+        ok(fauxServer.getRoute("testRoute1").urlExp.test("override"), "Replacement route matches");
+        ok(!fauxServer.getRoute("testRoute1").urlExp.test(""), "Adding route of same name overrides previous");
 
         fauxServer.removeRoute("testRoute1");
         ok(!fauxServer.getRoute("testRoute1"), "_removeRoute_ removes route");

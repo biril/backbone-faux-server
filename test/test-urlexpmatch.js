@@ -41,6 +41,16 @@
         }
     });
 
+    test("String routes ignore a leading or trailing slash", function () {
+        fauxServer.addRoute("users", "/users/:id/");
+        deepEqual(fauxServer.getMatchingRoute("users/42").handlerParams, ["42"]);
+        deepEqual(fauxServer.getMatchingRoute("/users/42").handlerParams, ["42"]);
+        fauxServer.removeRoutes();
+        fauxServer.addRoute("users", "users/:id");
+        deepEqual(fauxServer.getMatchingRoute("/users/42/").handlerParams, ["42"]);
+        ok(!fauxServer.getMatchingRoute("users//42"));
+    });
+
     test("URL-expressions match (named params & splats)", function () {
         var matchingRoute = null, i, numOfTests,
             tests = [{

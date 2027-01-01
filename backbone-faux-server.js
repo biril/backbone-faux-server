@@ -88,12 +88,13 @@
                 };
 
             return function(exp) {
-                exp = exp.replace(e, "\\$&")
+                exp = exp.replace(/^\/|\/$/g, "")
+                         .replace(e, "\\$&")
                          .replace(o, "(?:$1)?")
                          .replace(p, getReplacementForP)
                          .replace(s, "(.*?)");
 
-                return new RegExp("^" + exp + "$");
+                return exp ? new RegExp("^/?" + exp + "/?$") : /^\/?$/;
             };
         }()),
 
